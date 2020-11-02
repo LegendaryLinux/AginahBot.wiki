@@ -62,6 +62,22 @@ You can use the bot to generate games from the websites that host them. To gener
 !aginah generate zelda3 presetName race
 ```
 
+### Game presets
+**WARNING: This syntax for this feature is going to change in the near future.**
+
+AginahBot keeps a set of game presets for each game it supports. To get the list of presets, or to get the file containing the preset data, you may issue one of the following commands:  
+**Current syntax, which will be changing very soon:**
+```
+!aginah presets
+!aginah presets presetName
+```
+
+**Upcoming syntax, which will support more than just A Link to the Past:**
+```
+!aginah presets zelda3
+!aginah presets zelda3 presetName
+```
+
 ### Get more info about a command
 You may issue the following command to get a list of all commands you have access to. AginahBot will send you a DM so your users don't try to use administrator commands (even though they don't have permission to). You may also ask for more information about a specific command.
 ```
