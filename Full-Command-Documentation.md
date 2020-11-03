@@ -1,5 +1,5 @@
 # Command Categories:
-Aginah Bot's commands are broken into categories. These categories are displayed to the user in a DM when the `!aginah help` command is issued.
+AginahBot's commands are broken into categories. These categories are displayed to the user in a DM when the `!aginah help` command is issued.
 
 **Help:**  
 `help`: Get a list of all available commands and a brief description of each.  
