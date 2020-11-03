@@ -1,5 +1,5 @@
 # Command Categories:
-**WARNING: This documentation refers to a set of commands which are not yet released. When these features are fully implemented, this warning will be removed.** 
+**WARNING: This documentation refers to a set of commands which are not yet released. When these features are fully implemented, this warning will be removed.**  
 Aginah Bot's commands are broken into categories. These categories are displayed to the user in a DM when the `!aginah help` command is issued.
 
 **Help:**  
