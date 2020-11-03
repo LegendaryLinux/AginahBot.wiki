@@ -6,8 +6,8 @@ Aginah Bot's commands are broken into categories. These categories are displayed
 `help`: Get a list of all available commands and a brief description of each.  
 
 **Helpful Messages:**  
-`setup`: Get instructions on how to start playing Multiworld games!  
-`website`: Get the link to the Multiworld website.  
+`setup`: Get instructions on how to start playing a specified game.  
+`website`: Get the link to the website for a specified game.  
 `code`: Get the link to the code repositories associated with this project.  
 
 **Role Requestor:**  
