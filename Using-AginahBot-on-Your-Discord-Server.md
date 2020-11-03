@@ -46,33 +46,14 @@ To see a list of all currently scheduled games, and the number of people who hav
 ```
 
 ### Generate a game
-**WARNING: This syntax for this feature is going to change in the near future.**
-
 You can use the bot to generate games from the websites that host them. To generate a game, use the `generate`, command. If the game has racing support, you may also generate a racing seed.
-
-**Current syntax, which will change very soon:**
-```
-!aginah generate presetName
-!aginah generate presetName race
-```
-
-**Upcoming syntax, which will support more than just A Link to the Past:**
 ```
 !aginah generate zelda3 presetName
 !aginah generate zelda3 presetName race
 ```
 
 ### Game presets
-**WARNING: This syntax for this feature is going to change in the near future.**
-
 AginahBot keeps a set of game presets for each game it supports. To get the list of presets, or to get the file containing the preset data, you may issue one of the following commands:  
-**Current syntax, which will be changing very soon:**
-```
-!aginah presets
-!aginah presets presetName
-```
-
-**Upcoming syntax, which will support more than just A Link to the Past:**
 ```
 !aginah presets zelda3
 !aginah presets zelda3 presetName
