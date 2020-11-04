@@ -207,7 +207,7 @@ View upcoming scheduled events or schedule a new one. Users will be able to RSVP
 | time | No | None | The intended time for the event to begin. Accepts several formats. |
 
 ## Game Generator
-### `generate game (preset|yamlFile|zipFile) [race]`
+### `generate game (preset|yamlFile|zipFile) [race] [playerCount]`
 Generate a game given a preset or uploaded file. Also capable of generating games as a race if the game supports that functionality.
 
 **Aliases:**  
@@ -221,6 +221,7 @@ Generate a game given a preset or uploaded file. Also capable of generating game
 | configFile | Yes | None | A player settings file, if supported. |
 | zipFile | Yes | None | A zip file containing player settings files, if multiplayer games are supported. |
 | race | No | None | If the game supports racing, including this argument will enable racing functionality. |
+| playerCount | No | 1 | Indicate the number of players to participate in the game, if the game supports multiplayer. |
 
 ### `presets game [presetName]`
 Get a list of presets for a game, or get a preset file directly.
@@ -232,4 +233,4 @@ Get a list of presets for a game, or get a preset file directly.
 | Argument | Required | Default | Description |
 | -------- | -------- | ------- | :---------- |
 | game | Yes | None | The game to get preset information for. |
-| preset | Yes | None | The name of a preset provided by the `presets` command. If present, the bot will attach the preset file to a message. |
+| preset | No | None | The name of a preset provided by the `presets` command. If present, the bot will attach the preset file to a message. |
