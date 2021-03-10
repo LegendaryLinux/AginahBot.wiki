@@ -16,8 +16,8 @@ To create roles, you must first create a role category. Once a category has been
 In the following example the role request system is enabled, a category called `FunRoles` is created, and a role called `FunPerson` is added to that category.
 ```
 !aginah init-role-system
-!aginah create-role-category FunRoles
-!aginah create-role FunRoles FunPerson :tada: This is an optional description.
+!aginah create-role-category "Fun Roles"
+!aginah create-role "Fun Roles" "Fun Person" :tada: This is an optional description.
 ```
 
 ### Dynamic voice and text channels
@@ -25,7 +25,7 @@ The dynamic channel system allows you to create a category containing a `#planni
 
 To create a dynamic channel category called "Play-Fun-Games" on your server, use the following command:
 ```
-!aginah create-room-system Play-Fun-Games
+!aginah create-room-system "Play Fun Games"
 ```
 
 ### Event Scheduling
