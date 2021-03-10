@@ -23,7 +23,7 @@ In the following example the role request system is enabled, a category called `
 ### Dynamic voice and text channels
 The dynamic channel system allows you to create a category containing a `#planning` text channel and a `Start Game` voice channel. When a user enters the voice channel, a new voice and text channel are created with matching names, and the user in the `Start Game` voice channel is automatically moved to the new voice channel. Any users in the new voice channel are granted rights to its corresponding text channel. When all users have left the voice channel, both the voice and text channel are destroyed, including the history of the text channel. You may create any number of dynamic channel categories on your server.
 
-To create a dynamic channel category called "Play-Fun-Games" on your server, use the following command:
+To create a dynamic channel category called "Play Fun Games" on your server, use the following command:
 ```
 !aginah create-room-system "Play Fun Games"
 ```
