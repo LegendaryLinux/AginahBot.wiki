@@ -13,7 +13,7 @@ The role request system creates a channel called `#role-request` on your server.
 
 To create roles, you must first create a role category. Once a category has been created, you may add roles and their assigned reactions to that category. You may have any number of categories, and those categories may contain any number of roles.
 
-In the following example the role request system is enabled, a category called `FunRoles` is created, and a role called `FunPerson` is added to that category.
+In the following example the role request system is enabled, a category called `Fun Roles` is created, and a role called `Fun Person` is added to that category.
 ```
 !aginah init-role-system
 !aginah create-role-category "Fun Roles"
