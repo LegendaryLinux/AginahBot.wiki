@@ -31,7 +31,7 @@ To create a dynamic channel category called "Play Fun Games" on your server, use
 ### Event Scheduling
 You may schedule events to occur on your server, and ping a role associated with those events. To schedule an event for a specific time, use the following command:
 ```
-!aginah schedule @GameRole 17:00 GMT
+!aginah schedule @GameRole 17:00 America/New_York
 ```
 
 The following time formats are allowed:  
