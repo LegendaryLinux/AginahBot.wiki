@@ -29,9 +29,9 @@ To create a dynamic channel category called "Play Fun Games" on your server, use
 ```
 
 ### Event Scheduling
-You may schedule events to occur on your server, and ping a role associated with those events. To schedule an event for a specific time, use the following command:
+You may schedule events to occur on your server, and ping a role associated with those events. To schedule an event for a specific time, use the following command (the role is optional):
 ```
-!aginah schedule @GameRole 17:00 America/New_York
+!aginah schedule 17:00 America/New_York @MyRole
 ```
 
 The following time formats are allowed:  
@@ -46,17 +46,20 @@ To see a list of all currently scheduled games, and the number of people who hav
 ```
 
 ### Generate a game
-You can use the bot to generate games from the websites that host them. To generate a game, use the `generate`, command. If the game has racing support, you may also generate a racing seed.
+You can use the bot to generate games from the Archipelago website. To generate a game, use the `generate`, command. If the game has racing support, you may also generate a racing seed.
 ```
-!aginah generate zelda3 presetName
-!aginah generate zelda3 presetName race
+!aginah generate presetName
+!aginah generate [uploaded-file]
+!aginah generate presetName race
+!aginah generate race [uploaded-file]
 ```
 
 ### Game presets
+**Note: This feature is undergoing changes and may change or disappear in the future.**
 AginahBot keeps a set of game presets for each game it supports. To get the list of presets, or to get the file containing the preset data, you may issue one of the following commands:  
 ```
-!aginah presets zelda3
-!aginah presets zelda3 presetName
+!aginah presets game
+!aginah presets game presetName
 ```
 
 ### Get more info about a command
