@@ -17,7 +17,7 @@ In the following example the role request system is enabled, a category called `
 ```
 !aginah init-role-system
 !aginah create-role-category "Fun Roles"
-!aginah create-role "Fun Roles" "Fun Person" :tada: This is an optional description.
+!aginah create-role "Fun Roles" "Fun Person" :tada: This is an example description.
 ```
 
 ### Dynamic voice and text channels
@@ -48,18 +48,8 @@ To see a list of all currently scheduled games, and the number of people who hav
 ### Generate a game
 You can use the bot to generate games from the Archipelago website. To generate a game, use the `generate`, command. If the game has racing support, you may also generate a racing seed.
 ```
-!aginah generate presetName
 !aginah generate [uploaded-file]
-!aginah generate presetName race
 !aginah generate race [uploaded-file]
-```
-
-### Game presets
-**Note: This feature is undergoing changes and may change or disappear in the future.**
-AginahBot keeps a set of game presets for each game it supports. To get the list of presets, or to get the file containing the preset data, you may issue one of the following commands:  
-```
-!aginah presets game
-!aginah presets game presetName
 ```
 
 ### Get more info about a command
