@@ -4,17 +4,14 @@ AginahBot's commands are broken into categories. These categories are displayed 
 **Help:**  
 `help`: Get a list of all available commands and a brief description of each.  
 
-**Helpful Messages:**  
-`setup`: Get instructions on how to start playing a specified game.  
-`website`: Get the link to the website for a specified game.  
-`code`: Get the link to the code repositories associated with this project.  
-
 **Role Requestor:**  
 `init-role-system`: Create a #role-request channel for users to interact with AginahBot and request roles.  
 `destroy-role-system`: Delete the role-request channel and all categories and permissions created by this bot.  
 `create-role-category`: Create a category for roles to be added to.  
+`modify-role-category`: Change the name of a role category.  
 `delete-role-category`: Delete a role category.  
 `create-role`: Create a pingable role.  
+`modify-role`: Change the name of a role.  
 `modify-role-reaction`: Alter the reaction associated with a role created by this bot.  
 `modify-role-description`: Alter the description associated with a role created by this bot.  
 `delete-role`: Delete a role created by this bot.
@@ -24,11 +21,12 @@ AginahBot's commands are broken into categories. These categories are displayed 
 `destroy-room-system`: Remove a role system system from this server.  
 
 **Event Scheduling:**  
-`schedule`: View upcoming events or schedule a new one  
+`toggle-opt-out`: Toggle between opt-in and opt-out mode.  
+`schedule`: View upcoming events or schedule a new one.  
+`cancel`: Cancel an upcoming scheduled event.
 
 **Game Generator:**  
-`generate`: Generate a game based on a preset or uploaded file.  
-`presets`: Get a list of presets or download a preset file.
+`generate`: Generate a game based on an uploaded file.
 
 # Command Explanations
 ## Help
@@ -42,40 +40,6 @@ Send the user a list of available commands in the server the `help` command was 
 | Argument | Required | Default | Description |
 | -------- | -------- | ------- | :---------- |
 | command | No | None | If provided, will print an extended description of the command to the current channel. |
-
-## Helpful Messages
-### `setup game`
-Print a link to the setup guide for a specified game.
-
-**Aliases:**  
-- None
-
-**Arguments:**
-| Argument | Required | Default | Description |
-| -------- | -------- | ------- | :---------- |
-| game | Yes | None | The short name of the game to get the setup guide for. |
-
-### `website game`
-Print a link to the website for a specified game.
-
-**Aliases:**  
-- None
-
-**Arguments:**
-| Argument | Required | Default | Description |
-| -------- | -------- | ------- | :---------- |
-| game | Yes | None | The short name of the game to get the website for. |
-
-### `code [game]`
-Print the URL of the code repositories associated with this project or another game.
-
-**Aliases:**  
-- None
-
-**Arguments:**
-| Argument | Required | Default | Description |
-| -------- | -------- | ------- | :---------- |
-| game | No | None | The short name of the game to get the repositories for. |
 
 ## Role Requestor
 ### `init-role-system`
@@ -107,6 +71,18 @@ Create a category within the role-request system on a server.
 | -------- | -------- | ------- | :---------- |
 | categoryName | Yes | None | The name of the role category to create on the server. |
 
+### `modify-role-category categoryName`
+Change the name of a role category.
+
+**Aliases:**  
+- None
+
+**Arguments:**
+| Argument | Required | Default | Description |
+| -------- | -------- | ------- | :---------- |
+| currentCategoryName | Yes | None | The current name of the role category to change. |
+| newCategoryName | Yes | None | The new name of the role category. |
+
 ### `delete-role-category categoryName`
 Remove a category from the role-request system on a server. Also removes all the roles within that category.
 
@@ -131,6 +107,20 @@ Create a role within an existing category on a server. This role is pingable by 
 | roleName | Yes | None | The name of the role to create on the server. |
 | reaction | Yes | None | The reaction a user will click to grant themselves a role. |
 | description | No | None | Text to display after the role name in the `#role-request` channel. |
+
+### `modify-role categoryName currentRoleName newRoleName`
+Change the name of a role.
+
+**Aliases:**  
+- None
+
+**Arguments:**
+| Argument | Required | Default | Description |
+| -------- | -------- | ------- | :---------- |
+| categoryName | Yes | None | The category to add the role to. |
+| currentRoleName | Yes | None | The current name of the role you wish to change. Do not include an `@` symbol beforehand. |
+| newRoleName | Yes | None | The name of the role you want to take the previous role's place. |
+
 
 ### `modify-role-reaction categoryName roleName reaction`
 Change the reaction associated with a role. Users who are already assigned that role will keep it, though if they wish to remove the role, they will need to react, then un-react to the category message.
@@ -194,6 +184,16 @@ Remove a dynamic room system from the server. All channels within this category 
 | categoryName | No | "Dynamic Room Category" | The category name of the dynamic room system to destroy. |
 
 ## Event Scheduling
+### `toggle-opt-out`
+If enabled, an additional reaction will be made available on scheduling messages. Users who click this reaction will not be added to the list
+of users who will be pinged with a reminder message created by a dot command in a game text channel.
+
+**Aliases:**  
+- None
+
+**Arguments:**
+None
+
 ### `schedule [role time]`
 View upcoming scheduled events or schedule a new one. Users will be able to RSVP to an event by reacting to the schedule message. If this command is used with no arguments, a list of upcoming events will be displayed.
 
@@ -206,8 +206,19 @@ View upcoming scheduled events or schedule a new one. Users will be able to RSVP
 | role | No | None | A pingable role on the server. Useful for scheduling a particular game or event. |
 | time | No | None | The intended time for the event to begin. Accepts several formats. |
 
+### `cancel eventCode`
+Cancel an upcoming scheduled event. A game can only be cancelled by a moderator or by the user who scheduled it.
+
+**Aliases:**  
+- None
+
+**Arguments:**
+| Argument | Required | Default | Description |
+| -------- | -------- | ------- | :---------- |
+| eventCode | Yes | None | An event code listed on a scheduled game message. |
+
 ## Game Generator
-### `generate game (preset|yamlFile|zipFile) [race] [playerCount]`
+### `generate configFile [race|tournament]`
 Generate a game given a preset or uploaded file. Also capable of generating games as a race if the game supports that functionality.
 
 **Aliases:**  
@@ -216,21 +227,6 @@ Generate a game given a preset or uploaded file. Also capable of generating game
 **Arguments:**
 | Argument | Required | Default | Description |
 | -------- | -------- | ------- | :---------- |
-| game | Yes | None | The short name of the game to generate. |
-| preset | Yes | None | The name of a preset provided by the `presets` command. |
-| configFile | Yes | None | A player settings file, if supported. |
-| zipFile | Yes | None | A zip file containing player settings files, if multiplayer games are supported. |
-| race | No | None | If the game supports racing, including this argument will enable racing functionality. |
-| playerCount | No | 1 | Indicate the number of players to participate in the game, if the game supports multiplayer. |
-
-### `presets game [presetName]`
-Get a list of presets for a game, or get a preset file directly.
-
-**Aliases:**  
-- None
-
-**Arguments:**
-| Argument | Required | Default | Description |
-| -------- | -------- | ------- | :---------- |
-| game | Yes | None | The game to get preset information for. |
-| preset | No | None | The name of a preset provided by the `presets` command. If present, the bot will attach the preset file to a message. |
+| configFile | Yes | None | A player config file, or a zip file containing player config files. |
+| race | No | None | Generate the game in race mode. |
+| tournament | No | None | Generate the game in tournament mode. |
