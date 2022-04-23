@@ -28,6 +28,10 @@ AginahBot's commands are broken into categories. These categories are displayed 
 **Game Generator:**  
 `generate`: Generate a game based on an uploaded file.
 
+**Mod Contact**  
+`init-mod-contact`: Enable the Mod Contact feature on your Discord server.  
+`destroy-mod-contact`: Disable this Mod Contact feature on your Discord server. This will also erase your server's mod contact history.
+
 # Command Explanations
 ## Help
 ### `help [command]`
@@ -230,3 +234,22 @@ Generate a game given a preset or uploaded file. Also capable of generating game
 | configFile | Yes | None | A player config file, or a zip file containing player config files. |
 | race | No | None | Generate the game in race mode. |
 | tournament | No | None | Generate the game in tournament mode. |
+
+## Mod Contact
+### `init-mod-contact`
+Enable the Mod Contact feature on your Discord server.
+
+**Aliases:**  
+- None
+
+**Arguments:**
+- None
+
+### `destroy-mod-contact`
+Disable the Mod Contact feature on your Discord server. Note this will also delete your server's mod contact history.
+
+**Aliases:**  
+- None
+
+**Arguments:**
+- None
