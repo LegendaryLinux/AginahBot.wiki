@@ -52,6 +52,12 @@ You can use the bot to generate games from the Archipelago website. To generate 
 !aginah generate race [uploaded-file]
 ```
 
+### Mod Contact
+If you wish users to be able to contact your moderator team privately, and without the pressure of directly messaging a moderator, you should enable the Mod Contact feature. Doing so will create a category called `Mod Contact` on your server which will contain a channel called `mod-contact`. There, users can click a button which will create a new text channel visible only to the moderator team and that user. To enable this feature, an administrator should issue the following command:
+```
+!aginah init-mod-contact
+```
+
 ### Get more info about a command
 You may issue the following command to get a list of all commands you have access to. AginahBot will send you a DM so your users don't try to use administrator commands (even though they don't have permission to). You may also ask for more information about a specific command.
 ```
