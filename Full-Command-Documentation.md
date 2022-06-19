@@ -34,8 +34,8 @@ AginahBot's commands are broken into categories. These categories are displayed 
 
 **Archipelago:**  
 ``ap-connect``: Begin monitoring an Archipelago game in the current text channel.  
-``ap-disconnect``: Stop monitoring an Archipelago game in the current text channel.
-``ap-set-alias``: Associate your discord user with a specified alias.
+``ap-disconnect``: Stop monitoring an Archipelago game in the current text channel.  
+``ap-set-alias``: Associate your discord user with a specified alias.  
 ``ap-unset-alias``: Disassociate your discord user with a specified alias.
 
 # Command Explanations
