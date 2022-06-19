@@ -1,7 +1,7 @@
 # Using AginahBot on Your Discord Server
 
 ## Add AginahBot to your server
-[Click here to add AginahBot to your server.](https://discord.com/oauth2/authorize?client_id=682767791585099776&scope=bot&permissions=285273168)
+[Click here to add AginahBot to your server.](https://discord.com/oauth2/authorize?client_id=682767791585099776&scope=bot&permissions=403996666960)
 
 ## Command Prefix
 To send a command to AginahBot, you must first type his command prefix into any channel in which the bot is present.  
