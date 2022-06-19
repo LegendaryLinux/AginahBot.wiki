@@ -28,9 +28,15 @@ AginahBot's commands are broken into categories. These categories are displayed 
 **Game Generator:**  
 `generate`: Generate a game based on an uploaded file.
 
-**Mod Contact**  
+**Mod Contact:**  
 `init-mod-contact`: Enable the Mod Contact feature on your Discord server.  
 `destroy-mod-contact`: Disable this Mod Contact feature on your Discord server. This will also erase your server's mod contact history.
+
+**Archipelago:**  
+``ap-connect``: Begin monitoring an Archipelago game in the current text channel.  
+``ap-disconnect``: Stop monitoring an Archipelago game in the current text channel.
+``ap-set-alias``: Associate your discord user with a specified alias.
+``ap-unset-alias``: Disassociate your discord user with a specified alias.
 
 # Command Explanations
 ## Help
@@ -253,3 +259,49 @@ Disable the Mod Contact feature on your Discord server. Note this will also dele
 
 **Arguments:**
 - None
+
+## Archipelago
+### `ap-connect`
+Begin monitoring an Archipelago game in the current text channel.
+
+**Aliases:**  
+- `apc`
+
+**Arguments:**
+| Argument | Required | Default | Description |
+| -------- | -------- | ------- | :---------- |
+| server:port | Yes | None | The Archipelago server address and port (e.g. `192.168.1.101:38281`) |
+| gameName | Yes | None | The proper name of the game you are playing (e.g. "A Link to the Past") |
+| slotName | Yes | None | The `name` used in your config file. |
+
+### `ap-disconnect`
+Stop monitoring an Archipelago game in the current text channel.
+
+**Aliases:**  
+- `apd`
+
+**Arguments:**
+- None
+
+### `ap-set-alias`
+Associate your discord user with a specified alias.
+
+**Aliases:**  
+- `apsa`
+
+**Arguments:**
+| Argument | Required | Default | Description |
+| -------- | -------- | ------- | :---------- |
+| alias | Yes | None | The player alias you wish to associate your Discord user with. |
+
+### `ap-unset-alias`
+Disassociate your discord user with a specified alias.
+
+
+**Aliases:**  
+- `apua`
+
+**Arguments:**
+| Argument | Required | Default | Description |
+| -------- | -------- | ------- | :---------- |
+| alias | Yes | None | The player alias you wish to disassociate your Discord user with. |
