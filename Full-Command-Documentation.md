@@ -21,9 +21,10 @@ AginahBot's commands are broken into categories. These categories are displayed 
 `destroy-room-system`: Remove a role system system from this server.  
 
 **Event Scheduling:**  
-`toggle-opt-out`: Toggle between opt-in and opt-out mode.  
 `schedule`: View upcoming events or schedule a new one.  
 `cancel`: Cancel an upcoming scheduled event.
+`post-schedule-board`: Create and pin in the current channel a message which contains an automatically updated list of scheduled events in the guild
+`delete-schedule-board`: Delete a schedule board if it exists in the current channel
 
 **Game Generator:**  
 `generate`: Generate a game based on an uploaded file.
@@ -194,16 +195,6 @@ Remove a dynamic room system from the server. All channels within this category 
 | categoryName | No | "Dynamic Room Category" | The category name of the dynamic room system to destroy. |
 
 ## Event Scheduling
-### `toggle-opt-out`
-If enabled, an additional reaction will be made available on scheduling messages. Users who click this reaction will not be added to the list
-of users who will be pinged with a reminder message created by a dot command in a game text channel.
-
-**Aliases:**  
-- None
-
-**Arguments:**
-None
-
 ### `schedule [role time]`
 View upcoming scheduled events or schedule a new one. Users will be able to RSVP to an event by reacting to the schedule message. If this command is used with no arguments, a list of upcoming events will be displayed.
 
@@ -226,6 +217,24 @@ Cancel an upcoming scheduled event. A game can only be cancelled by a moderator 
 | Argument | Required | Default | Description |
 | -------- | -------- | ------- | :---------- |
 | eventCode | Yes | None | An event code listed on a scheduled game message. |
+
+### `post-schedule-board`
+Create and pin a message containing an automatically updated list of scheduled events to this channel.
+
+**Aliases:**  
+- None
+
+**Arguments:**
+None
+
+### `delete-schedule-board`
+Delete a schedule board if it exists in this channel.
+
+**Aliases:**  
+- None
+
+**Arguments:**
+None
 
 ## Game Generator
 ### `generate configFile [race|tournament]`
@@ -294,9 +303,9 @@ Associate your discord user with a specified alias.
 | -------- | -------- | ------- | :---------- |
 | alias | Yes | None | The player alias you wish to associate your Discord user with. |
 
+
 ### `ap-unset-alias`
 Disassociate your discord user with a specified alias.
-
 
 **Aliases:**  
 - `apua`
@@ -305,3 +314,72 @@ Disassociate your discord user with a specified alias.
 | Argument | Required | Default | Description |
 | -------- | -------- | ------- | :---------- |
 | alias | Yes | None | The player alias you wish to disassociate your Discord user with. |
+
+
+### `ap-show-chat`
+Show normal messages while connected to an AP game
+
+**Aliases:**  
+- `apsc`
+
+**Arguments:**
+None
+
+
+### `ap-hide-chat`
+Hide normal messages while connected to an AP game
+
+**Aliases:**  
+- `aphc`
+
+**Arguments:**
+None
+
+
+### `ap-show-hints`
+Show hint messages while connected to an AP game
+
+**Aliases:**  
+- `apsh`
+
+**Arguments:**
+None
+
+
+### `ap-hide-hints`
+Hide hint messages while connected to an AP game
+
+**Aliases:**  
+- `aphh`
+
+**Arguments:**
+None
+
+### `ap-show-progression`
+Show progression item messages while connected to an AP game. Hides other item messages
+
+**Aliases:**  
+- `apsp`
+
+**Arguments:**
+None
+
+
+### `ap-show-items`
+Show all item messages while connected to an AP game
+
+**Aliases:**  
+- `apsi`
+
+**Arguments:**
+None
+
+
+### `ap-hide-items`
+Hide all item messages while connected to an AP game
+
+**Aliases:**  
+- `aphi`
+
+**Arguments:**
+None
