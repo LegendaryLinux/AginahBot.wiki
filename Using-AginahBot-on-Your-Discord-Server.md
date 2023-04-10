@@ -3,6 +3,12 @@
 ## Add AginahBot to your server
 [Click here to add AginahBot to your server.](https://discord.com/oauth2/authorize?client_id=682767791585099776&scope=bot&permissions=293416987728)
 
+## Permissions are required to access certain slash commands
+Some slash commands require specific permissions to access. If a user is missing these permissions, the slash commands will not be visible to them. Required permissions are listed with each command description below. For example, the following command requires the `Administrator` permission:
+```
+/role-create [Fun Roles] [Fun Person] [😄]
+```
+
 ## Turn on the features you want
 ### Role-Request System
 The role request system creates a channel called `#role-request` on your server. From there, users may react to messages to grant themselves roles.
