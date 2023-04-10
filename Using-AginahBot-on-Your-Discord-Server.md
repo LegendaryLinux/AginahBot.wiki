@@ -6,6 +6,7 @@
 ## Permissions are required to access certain slash commands
 Some slash commands require specific permissions to access. If a user is missing these permissions, the slash commands will not be visible to them. Required permissions are listed with each command description below. For example, the following command requires the `Administrator` permission:
 ```
+{{Administrator}}
 /role-create [Fun Roles] [Fun Person] [😄]
 ```
 
@@ -17,7 +18,10 @@ To create roles, you must first create a role category. Once a category has been
 
 In the following example the role request system is enabled, a category called `Fun Roles` is created, and a role called `Fun Person` is added to that category.
 ```
+{{Administrator}}
 /role-system-enable
+
+{{Manage Roles}}
 /role-category-create [Fun Roles]
 /role-create [Fun Roles] [Fun Person] [😄]
 ```
@@ -27,6 +31,7 @@ The dynamic channel system allows you to create a category containing a `Start G
 
 To create a dynamic channel category called "Play Fun Games" on your server, use the following command:
 ```
+{{Manage Channels}}
 /room-system-create [Play Fun Games]
 ```
 
@@ -44,12 +49,14 @@ To see a list of all currently scheduled games, and the number of people who hav
 ### Mod Contact
 If you wish users to be able to contact your moderator team privately, and without the pressure of directly messaging a moderator, you should enable the Mod Contact feature. Doing so will create a category called `Mod Contact` on your server which will contain a channel called `mod-contact`. There, users can click a button which will create a new text channel visible only to the moderator team and that user. To enable this feature, a moderator or above should issue the following command:
 ```
+{{Administrator}}
 /mod-contact-enable
 ```
 
 ### Tags
 The bot can automatically respond to any message containing a tag with a predefined response. A tag is any word beginning with an ampersand (`&`). Tags may be defined, overwritten, or deleted. In the following example, a new tag is created:
 ```
+{{Manage Messages}}
 /tag-add [cheese] [I love cheese! My favorite type is Gouda.]
 ```
 
@@ -61,5 +68,6 @@ I love cheese! My favorite type is Gouda.
 ### Channel Logs
 The bot can save the message history of a channel, up to 1000 messages. Those messages will be saved into a text file and presented to the user in an ephemeral message, meaning only the user who requested the logs will see the message and its attachment. To save the text log of a channel, use the following command:
 ```
+{{Manage Messages}}
 /save-log
 ```
