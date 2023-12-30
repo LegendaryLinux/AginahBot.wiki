@@ -104,7 +104,7 @@ The bot can save the message history of a channel, up to 1000 messages. Those me
 To grant permissions for a user to pin messages in a specific channel, a user with the Manage Messages permission may issue the following command:
 ```
 {{Manage Messages}}
-/pin-grant [#channel] [@user]
+/pin-grant [@user]
 ```
 
 The user may then issue the following command to pin a message to a channel:
