@@ -4,13 +4,21 @@
 [Click here to add AginahBot to your server.](https://discord.com/oauth2/authorize?client_id=682767791585099776&scope=bot&permissions=293416987728)
 
 ## Permissions are required to access certain slash commands
-Some slash commands require specific permissions to access. If a user is missing these permissions, the slash commands will not be visible to them. Required permissions are listed with each command description below. For example, the following command requires the `Administrator` permission:
+Some slash commands require specific permissions to access. If a user is missing these permissions, the slash commands will not be visible to them. Required permissions are listed with each command description below. For example, the following command requires the `Manage Channels` permission:
 ```
-{{Administrator}}
+{{Manage Channels}}
 /role-create [Fun Roles] [Fun Person] [😄]
 ```
 
-## Turn on the features you want
+## The Moderator Role
+When AginahBot joins your server, it looks for a role called `Moderator` and makes note of that role. If no such role exists, it will create a role called `Moderator.` If you have a pre-existing role with a different name you would prefer to use, an administrator may issue the following command to change the role AginahBot will look for when determining if a user may take an action:
+```
+{{Administrator}}
+/set-moderator-role [@RoleName]
+```
+It is safe to delete the `Moderator` role created by AginahBot after issuing this command.
+
+## Available Features
 ### Role-Request System
 The role request system creates a channel called `#role-request` on your server. From there, users may react to messages to grant themselves roles.
 
@@ -27,7 +35,7 @@ In the following example the role request system is enabled, a category called `
 ```
 
 ### Dynamic voice and text channels
-The dynamic channel system allows you to create a category containing a `Start Game` voice channel. When a user enters the voice channel, a new voice and text channel are created with matching names, and the user in the `Start Game` voice channel is automatically moved to the new voice channel. Any users in the new voice channel are granted rights to its corresponding text channel. When all users have left the voice channel, both the voice and text channel are destroyed, including the history of the text channel. You may create any number of dynamic channel categories on your server.
+The dynamic channel system allows you to create a category containing a `Create Room` voice channel. When a user enters the voice channel, a new voice and text channel are created with matching names, and the user in the `Create Room` voice channel is automatically moved to the new voice channel. Any users in the new voice channel are granted rights to its corresponding text channel. When all users have left the voice channel, both the voice and text channel are destroyed, including the history of the text channel. You may create any number of dynamic channel categories on your server.
 
 To create a dynamic channel category called "Play Fun Games" on your server, use the following command:
 ```
@@ -38,12 +46,32 @@ To create a dynamic channel category called "Play Fun Games" on your server, use
 ### Event Scheduling
 You may schedule events to occur on your server, and ping a role associated with those events. To schedule an event, use the following command:
 ```
-/schedule-new [2023-02-20] [15:00] [UTC - 5]
+/schedule-new [2023-02-20] [15:00] [UTC - 5] [@PingableRole] [duration-in-hours]
 ```
 
-To see a list of all currently scheduled games, and the number of people who have RSVPed to them, you may use the `/schedule-view` command:
+To alter the date or time of an upcoming event, the following command may be used:
+```
+/schedule-adjust [eventCode] [days] [hours] [minutes] [duration-in-hours]
+```
+
+To see a list of all currently scheduled events, and the number of people who have RSVPed to them, you may use the `/schedule-view` command:
 ```
 /schedule-view
+```
+
+To automatically create a thread for each scheduled event, the following command may be issued:
+```
+{{Administrator}}
+/schedule-option-threads [True]
+```
+
+To limit the roles which may be pinged by the `/schedule-*` commands, an administrator may choose to enable the role whitelist system and grant specific roles to be pinged.
+```
+{{Administrator}}
+/role-whitelist-enable
+
+{{Administrator}}
+/role-whitelist-add [@RoleName]
 ```
 
 ### Mod Contact
@@ -70,4 +98,16 @@ The bot can save the message history of a channel, up to 1000 messages. Those me
 ```
 {{Manage Messages}}
 /save-log
+```
+
+### Pin Permissions
+To grant permissions for a user to pin messages in a specific channel, a user with the Manage Messages permission may issue the following command:
+```
+{{Manage Messages}}
+/pin-grant [#channel] [@user]
+```
+
+The user may then issue the following command to pin a message to a channel:
+```
+/pin [messageLink]
 ```
